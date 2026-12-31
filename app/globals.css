@@ -1,0 +1,229 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist), 'Geist Fallback', system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback', ui-monospace, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-cyan: var(--cyan);
+  --color-live: var(--live);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: light;
+  --background: #fbf8ff;
+  --foreground: #1e1633;
+  --card: #ffffff;
+  --card-foreground: #1e1633;
+  --popover: #ffffff;
+  --popover-foreground: #1e1633;
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --cyan: #db2777;
+  --live: #059669;
+  --secondary: #f3ecff;
+  --secondary-foreground: #2e1065;
+  --muted: #f5f0ff;
+  --muted-foreground: #64587c;
+  --accent: #fce7f3;
+  --accent-foreground: #831843;
+  --destructive: #e11d48;
+  --border: #e9d8fd;
+  --input: #e9d8fd;
+  --ring: #7c3aed;
+  --radius: 0.875rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@layer components {
+  .text-gradient {
+    background: linear-gradient(100deg, var(--primary), var(--cyan) 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: color-mix(in oklab, var(--card) 78%, #f8f2ff);
+    border: 1px solid color-mix(in oklab, var(--primary) 16%, transparent);
+    box-shadow: 0 8px 30px -6px rgb(124 58 237 / 0.08);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  .glow-card {
+    position: relative;
+    isolation: isolate;
+    transition:
+      box-shadow 0.4s ease,
+      transform 0.4s ease;
+  }
+
+  .glow-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--primary), transparent 45%, transparent 55%, var(--cyan));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .glow-card:hover::before,
+  .glow-card:focus-within::before {
+    opacity: 1;
+  }
+
+  .glow-card:hover {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent),
+      0 20px 50px -18px color-mix(in oklab, var(--primary) 28%, transparent),
+      0 0 32px -10px color-mix(in oklab, var(--cyan) 24%, transparent);
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(color-mix(in oklab, var(--primary) 22%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+}
+
+@keyframes aurora-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(12%, 8%) scale(1.15);
+  }
+}
+
+@keyframes aurora-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1.1);
+  }
+  50% {
+    transform: translate(-14%, 6%) scale(0.95);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes live-ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.aurora-a {
+  background: radial-gradient(closest-side, color-mix(in oklab, #a855f7 24%, transparent), transparent);
+  animation: aurora-a 18s ease-in-out infinite;
+}
+
+.aurora-b {
+  background: radial-gradient(closest-side, color-mix(in oklab, #f472b6 22%, transparent), transparent);
+  animation: aurora-b 22s ease-in-out infinite;
+}
+
+.aurora-c {
+  background: radial-gradient(closest-side, color-mix(in oklab, #c084fc 20%, transparent), transparent);
+  animation: aurora-a 26s ease-in-out infinite reverse;
+}
+
+.spin-slow {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: spin-slow var(--spin-duration, 40s) linear infinite;
+}
+
+.spin-reverse {
+  animation-direction: reverse;
+}
+
+.caret {
+  animation: caret-blink 1s step-end infinite;
+}
+
+.live-ping {
+  animation: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+dialog::backdrop {
+  background: rgb(30 22 51 / 0.45);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aurora-a,
+  .aurora-b,
+  .aurora-c,
+  .spin-slow,
+  .caret,
+  .live-ping {
+    animation: none;
+  }
+}
