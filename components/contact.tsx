@@ -1,15 +1,18 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowUpRight, Briefcase, Check, FlaskConical, Globe, Send } from 'lucide-react'
+import { ArrowUpRight, Briefcase, Check, FlaskConical, Globe, Mail, Send } from 'lucide-react'
 import { links } from '@/lib/data'
 import { Modal } from './modal'
 import { Reveal } from './reveal'
+
+const EMAIL = 'cadetaleesha@gmail.com'
 
 const socials = [
   { label: 'GitHub', handle: '@2K24AI8', href: links.github },
   { label: 'LinkedIn', handle: 'aleesha-mughal', href: links.linkedin },
   { label: 'Instagram', handle: '@theorbitai', href: links.instagram },
+  { label: 'Email', handle: EMAIL, href: `mailto:${EMAIL}` },
 ]
 
 const availability = [
@@ -23,17 +26,44 @@ const fieldClass =
 
 export function Contact() {
   const [open, setOpen] = useState(false)
+  const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const data = new FormData(e.currentTarget)
-    const message = `Hi Aleesha, I'm ${data.get('name')} (${data.get('reply')}).\nTopic: ${data.get('topic')}\n\n${data.get('message')}`
+    setSending(true)
+    setError('')
+
+    const formData = new FormData(e.currentTarget)
+    const payload = {
+      name: formData.get('name'),
+      email: formData.get('reply'),
+      topic: formData.get('topic'),
+      message: formData.get('message'),
+      _subject: `New Portfolio Message (${formData.get('topic')}) — theOrbitAI`,
+    }
+
     try {
-      await navigator.clipboard.writeText(message)
-    } catch {}
-    window.open(links.linkedin, '_blank', 'noopener,noreferrer')
-    setSent(true)
+      const res = await fetch(`https://formsubmit.co{EMAIL}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      })
+
+      if (res.ok) {
+        setSent(true)
+      } else {
+        setError('Could not send automatically. Please email directly at cadetaleesha@gmail.com')
+      }
+    } catch {
+      setError('Network error. Please email directly at cadetaleesha@gmail.com')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -51,14 +81,15 @@ export function Contact() {
                 <span className="text-gradient">in orbit.</span>
               </h2>
               <p className="max-w-xl leading-relaxed text-muted-foreground text-pretty">
-                Currently available for remote roles, internships, and freelance AI & design work. I usually reply
-                within a day.
+                Currently available for remote roles, internships, and freelance AI &amp; design work. Reach out directly
+                at <span className="font-medium text-foreground">{EMAIL}</span> — I usually reply within a day.
               </p>
               <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     setSent(false)
+                    setError('')
                     setOpen(true)
                   }}
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan to-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
@@ -67,12 +98,19 @@ export function Contact() {
                   Send a Message
                 </button>
                 <a
+                  href={`mailto:${EMAIL}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm transition-colors hover:border-cyan hover:text-cyan"
+                >
+                  <Mail className="size-4" aria-hidden="true" />
+                  {EMAIL}
+                </a>
+                <a
                   href={links.linkedin}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm transition-colors hover:border-cyan hover:text-cyan"
                 >
-                  Message on LinkedIn <ArrowUpRight className="size-4" aria-hidden="true" />
+                  LinkedIn <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -89,21 +127,21 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {socials.map((s) => (
             <li key={s.label}>
               <a
                 href={s.href}
-                target="_blank"
-                rel="noreferrer"
+                target={s.href.startsWith('mailto:') ? undefined : '_blank'}
+                rel={s.href.startsWith('mailto:') ? undefined : 'noreferrer'}
                 className="glass glow-card group flex items-center justify-between gap-4 rounded-2xl p-6"
               >
-                <span className="flex flex-col gap-1">
+                <span className="flex flex-col gap-1 overflow-hidden">
                   <span className="text-xl font-semibold tracking-tight">{s.label}</span>
-                  <span className="font-mono text-sm text-muted-foreground">{s.handle}</span>
+                  <span className="truncate font-mono text-xs text-muted-foreground">{s.handle}</span>
                 </span>
                 <ArrowUpRight
-                  className="size-5 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-cyan"
+                  className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-cyan"
                   aria-hidden="true"
                 />
               </a>
@@ -117,19 +155,16 @@ export function Contact() {
         </div>
       </div>
 
-      <Modal open={open} onClose={() => setOpen(false)} title="Send a message" eyebrow="Get in touch">
+      <Modal open={open} onClose={() => setOpen(false)} title="Send a direct email" eyebrow="cadetaleesha@gmail.com">
         {sent ? (
           <div className="flex flex-col items-start gap-4" role="status">
             <span className="flex size-10 items-center justify-center rounded-full bg-live text-primary-foreground">
               <Check className="size-5" aria-hidden="true" />
             </span>
             <p className="leading-relaxed text-muted-foreground">
-              Your message is copied to your clipboard and LinkedIn opened in a new tab — paste it into a message to
-              Aleesha and she will get back to you.
+              Thank you! Your message has been sent directly to <span className="font-medium text-foreground">{EMAIL}</span>.
+              Aleesha will reply soon!
             </p>
-            <a href={links.linkedin} target="_blank" rel="noreferrer" className="text-sm text-cyan underline underline-offset-4">
-              Open LinkedIn again
-            </a>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -139,8 +174,8 @@ export function Contact() {
                 <input id="name" name="name" required maxLength={80} className={fieldClass} />
               </div>
               <div className="flex flex-col gap-2">
-                <label htmlFor="reply" className="text-sm text-muted-foreground">Email or LinkedIn</label>
-                <input id="reply" name="reply" required maxLength={120} className={fieldClass} />
+                <label htmlFor="reply" className="text-sm text-muted-foreground">Your Email</label>
+                <input id="reply" name="reply" type="email" required maxLength={120} className={fieldClass} />
               </div>
             </div>
             <div className="flex flex-col gap-2">
@@ -158,12 +193,14 @@ export function Contact() {
               <label htmlFor="message" className="text-sm text-muted-foreground">Message</label>
               <textarea id="message" name="message" required rows={5} maxLength={2000} className={`${fieldClass} resize-none`} />
             </div>
+            {error && <p className="text-xs text-destructive">{error}</p>}
             <button
               type="submit"
-              className="inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-cyan to-primary px-5 py-2.5 text-sm font-medium text-primary-foreground"
+              disabled={sending}
+              className="inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-cyan to-primary px-5 py-2.5 text-sm font-medium text-primary-foreground disabled:opacity-60"
             >
               <Send className="size-4" aria-hidden="true" />
-              Send via LinkedIn
+              {sending ? 'Sending...' : 'Send Direct Email'}
             </button>
           </form>
         )}
