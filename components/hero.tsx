@@ -154,28 +154,7 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Metrics Strip */}
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <ul className="grid gap-4 md:grid-cols-3">
-          {stats.map((s, i) => {
-            const Icon = statIcons[i]
-            return (
-              <li key={s.label}>
-                <Reveal delay={i * 100} className="h-full">
-                  <div className="glass glow-card flex h-full flex-col gap-4 rounded-2xl p-6">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{s.label}</span>
-                      <Icon className="size-5 text-cyan" aria-hidden="true" />
-                    </div>
-                    <p className="text-2xl font-semibold tracking-tight text-balance text-foreground">{s.value}</p>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{s.detail}</p>
-                  </div>
-                </Reveal>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
+      
     </section>
   )
 }
