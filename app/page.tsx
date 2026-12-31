@@ -6,21 +6,26 @@ import { CustomCursor } from '@/components/custom-cursor'
 import { FloatingAssistant } from '@/components/floating-assistant'
 import { Hero } from '@/components/hero'
 import { Preloader } from '@/components/preloader'
+import { Process } from '@/components/process'
 import { Projects } from '@/components/projects'
+import { ScrollProgress } from '@/components/scroll-progress'
 import { SiteHeader } from '@/components/site-header'
 import { Skills } from '@/components/skills'
+import { TechMarquee } from '@/components/tech-marquee'
 
 export default function Page() {
   return (
     <>
+      <ScrollProgress />
       <CustomCursor />
       <Preloader />
       <AuroraBackground />
       <SiteHeader />
       <main>
         <Hero />
+        <TechMarquee />
 
-        {/* Deep Obsidian Dark Band for Featured Projects (with readable dark cards) */}
+        {/* Deep Obsidian Dark Band for Featured Projects */}
         <div className="bg-[#0e0a1a] text-white border-y border-purple-900/50 [&_article]:bg-[#18122b] [&_article]:border-purple-800/40 [&_article_h3]:text-white [&_article_p]:text-purple-200/80">
           <Projects />
         </div>
@@ -28,6 +33,11 @@ export default function Page() {
         {/* Soft Pastel Lavender Band for Tech Stack */}
         <div className="bg-[#fbf8ff]">
           <Skills />
+        </div>
+
+        {/* Interactive 3-Step Engineering Process Strip */}
+        <div className="border-t border-purple-200/70 bg-gradient-to-b from-[#f5f0ff]/70 to-[#fbf8ff]">
+          <Process />
         </div>
 
         {/* Deep Midnight Violet Band for Interactive AI Terminal */}
