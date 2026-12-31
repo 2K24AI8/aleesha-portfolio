@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Mic, Play, Sparkles, Square, Volume2, X } from 'lucide-react'
 
 export function VoiceIntro() {
-  const [modalOpen, setModalOpen] = useState(false)
+  const [modalOpen, setModalOpen] = useState(true)
   const [speaking, setSpeaking] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
