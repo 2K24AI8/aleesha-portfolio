@@ -18,13 +18,17 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
-        <div className="border-y border-border/60 bg-secondary/45 backdrop-blur-sm">
+        {/* Rich Dark Editorial Band for Featured Projects */}
+        <div className="dark bg-[#140e24] text-[#f3effb] border-y border-purple-900/40">
           <Projects />
         </div>
+        {/* Clean Pastel Lavender Band for Tech Stack */}
         <Skills />
-        <div className="border-y border-border/60 bg-accent/35 backdrop-blur-sm">
+        {/* Rich Dark Band for Interactive AI Terminal */}
+        <div className="dark bg-[#140e24] text-[#f3effb] border-y border-purple-900/40">
           <AskAI />
         </div>
+        {/* Clean Pastel Band for 27 Certificates */}
         <Certificates />
       </main>
       <Contact />
