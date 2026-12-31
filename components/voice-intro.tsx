@@ -1,57 +1,40 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Mic, Minimize2, Play, Square, Volume2 } from 'lucide-react'
-
-const INTRO_TEXT =
-  "Assalam-o-Alaikum and welcome to the Orbit AI! I'm Aleesha Mughal, a third-year Artificial Intelligence student at the University of Sindh with a 3.93 CGPA. I build LLM applications, NLP legal risk analyzers, and deep learning models — shipping real products, not just notebooks. Feel free to explore my projects, 27 verified certifications, or ask my AI assistant anything!"
 
 export function VoiceIntro() {
   const [open, setOpen] = useState(true)
   const [speaking, setSpeaking] = useState(false)
-  const [supported, setSupported] = useState(true)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      setSupported(false)
-    }
+    const audio = new Audio('/intro.mp3')
+    audio.onended = () => setSpeaking(false)
+    audio.onerror = () => setSpeaking(false)
+    audioRef.current = audio
+
     return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel()
-      }
+      audio.pause()
+      audio.currentTime = 0
     }
   }, [])
 
   const toggleVoice = () => {
-    if (!supported) return
+    const audio = audioRef.current
+    if (!audio) return
 
     if (speaking) {
-      window.speechSynthesis.cancel()
+      audio.pause()
+      audio.currentTime = 0
       setSpeaking(false)
-      return
+    } else {
+      audio
+        .play()
+        .then(() => setSpeaking(true))
+        .catch(() => setSpeaking(false))
     }
-
-    window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(INTRO_TEXT)
-
-    // Pick a natural female English voice if available
-    const voices = window.speechSynthesis.getVoices()
-    const preferred =
-      voices.find((v) => /female|samantha|zira|google uk english female|aria|jenny/i.test(v.name)) ||
-      voices.find((v) => v.lang.startsWith('en'))
-    if (preferred) utterance.voice = preferred
-
-    utterance.rate = 0.98
-    utterance.pitch = 1.08
-
-    utterance.onstart = () => setSpeaking(true)
-    utterance.onend = () => setSpeaking(false)
-    utterance.onerror = () => setSpeaking(false)
-
-    window.speechSynthesis.speak(utterance)
   }
-
-  if (!supported) return null
 
   return (
     <div className="fixed bottom-5 left-5 z-50 max-w-xs sm:max-w-sm">
@@ -65,7 +48,7 @@ export function VoiceIntro() {
               <div>
                 <p className="text-xs font-semibold tracking-tight text-foreground">theOrbitAI Voice Intro</p>
                 <p className="font-mono text-[10px] text-muted-foreground">
-                  {speaking ? 'Speaking live...' : 'Click play to hear intro'}
+                  {speaking ? 'Playing AI voice...' : 'Click play to hear intro'}
                 </p>
               </div>
             </div>
@@ -80,11 +63,10 @@ export function VoiceIntro() {
           </div>
 
           <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
-            &ldquo;Hi! I&apos;m <span className="font-medium text-foreground">Aleesha Mughal</span>, BS AI student at
+            &ldquo;Hey! I&apos;m <span className="font-medium text-foreground">Aleesha Mughal</span>, BS AI student at
             University of Sindh. Hear a quick audio overview of my work.&rdquo;
           </p>
 
-          {/* Animated Soundwave Bars */}
           <div className="mt-3 flex items-center justify-between gap-3">
             <button
               onClick={toggleVoice}
