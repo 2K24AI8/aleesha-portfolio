@@ -1,3 +1,4 @@
+import { OrbitShowcase } from '@/components/orbit-showcase'
 import { HonorsGallery } from './honors-gallery'
 import { AboutJourney } from '@/components/about-journey'
 import { AskAI } from '@/components/ask-ai'
@@ -28,6 +29,7 @@ export default function Page() {
         <Hero />
         <Highlights />
         <TechMarquee />
+        <OrbitShowcase />
 
         {/* Cadet-to-AI About & Education Timeline */}
         <div className="bg-gradient-to-b from-[#fbf8ff] via-[#f5f0ff]/60 to-[#fbf8ff]">
