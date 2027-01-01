@@ -272,3 +272,24 @@ dialog::backdrop {
   color: #ffffff !important;
   border-radius: 9999px !important;
 }
+/* Print Only the 1-Page CV Modal */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible !important;
+  }
+  #printable-resume {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+}
