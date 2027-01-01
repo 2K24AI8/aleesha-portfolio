@@ -6,7 +6,7 @@ import { Volume2, VolumeX } from 'lucide-react'
 export function Preloader() {
   const [phase, setPhase] = useState<'play' | 'exit' | 'done'>('play')
   const [progress, setProgress] = useState(0)
-  const [muted, setMuted] = useState(true)
+  const [muted, setMuted] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const mouseRef = useRef({ x: 0, y: 0 })
@@ -14,6 +14,20 @@ export function Preloader() {
   const triggerExit = () => {
     setPhase((prev) => (prev === 'play' ? 'exit' : prev))
   }
+
+  // Try playing with sound on mount; fallback gracefully if browser blocks unmuted autoplay
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    v.muted = false
+    v.play()
+      .then(() => setMuted(false))
+      .catch(() => {
+        v.muted = true
+        setMuted(true)
+        v.play().catch(() => {})
+      })
+  }, [])
 
   useEffect(() => {
     const fallback = setTimeout(() => triggerExit(), 9500)
@@ -51,7 +65,6 @@ export function Preloader() {
     setupHighDPI()
     window.addEventListener('resize', setupHighDPI)
 
-    // Auto-scales for both Laptop & Mobile screens
     const baseRadius = Math.min(width, height) * 0.36
     const NODE_COUNT = 72
     const nodes = Array.from({ length: NODE_COUNT }, (_, i) => {
@@ -207,6 +220,9 @@ export function Preloader() {
     if (!v) return
     v.muted = !v.muted
     setMuted(v.muted)
+    if (!v.muted) {
+      v.play().catch(() => {})
+    }
   }
 
   if (phase === 'done') return null
@@ -257,13 +273,13 @@ export function Preloader() {
         </div>
       </div>
 
-      {/* RIGHT SECTION: Video + AI HUD Bars + Sound Toggle */}
+      {/* RIGHT SECTION: Video + AI HUD Bars + Sound Toggle (Default ON) */}
       <div
         className={`pointer-events-auto relative order-1 flex h-[56vh] shrink-0 items-center justify-center overflow-hidden bg-[#080512] transition-transform duration-900 ease-[cubic-bezier(0.76,0,0.24,1)] md:order-2 md:h-screen md:w-auto ${
           phase === 'exit' ? 'translate-x-full' : 'translate-x-0'
         }`}
       >
-        {/* Glowing Laser Seam (Horizontal on Mobile, Vertical on Desktop) */}
+        {/* Glowing Laser Seam */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] bg-gradient-to-r from-purple-500/40 via-pink-400 to-purple-500/40 shadow-[0_0_20px_#f472b6] md:hidden" />
         <div className="pointer-events-none absolute inset-y-0 left-0 z-20 hidden w-[2px] bg-gradient-to-b from-purple-500/40 via-pink-400 to-purple-500/40 shadow-[0_0_20px_#f472b6] md:block" />
 
@@ -276,7 +292,7 @@ export function Preloader() {
             </span>
           </div>
 
-          {/* Sound Toggle Button */}
+          {/* Sound Toggle Button (Default SOUND ON) */}
           <button
             type="button"
             onClick={toggleSound}
