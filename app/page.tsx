@@ -35,7 +35,7 @@ export default function Page() {
           <HonorsGallery />
         </div>
 
-        <div className="bg-[#0e0a1a] text-white border-y border-purple-900/50 [&_article]:bg-[#18122b] [&_article]:border-purple-800/40 [&_article_h3]:text-white [&_article_p]:text-purple-200/80">
+        <div className="bg-[#0e0a1a] text-white border-y border-purple-900/50 [&_article]:bg-[#18122b] [&_article]:border-purple-800/40 [&_article_h3]:text-white [&_article_p]:text-purple-200/80 [&_div[role=tablist]]:w-fit [&_div[role=tablist]]:flex-nowrap [&_div[role=tablist]]:bg-white/10 [&_div[role=tablist]]:border-purple-400/25 [&_button[role=tab]]:whitespace-nowrap [&_button[role=tab]]:text-purple-200 [&_button[role=tab][aria-selected=true]]:text-white">
           <Projects />
         </div>
 
