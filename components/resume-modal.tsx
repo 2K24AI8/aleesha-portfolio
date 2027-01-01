@@ -13,8 +13,9 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
   return (
     <div
+      id="printable-resume-root"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-md print:static print:bg-white print:p-0"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-md print:static print:block print:bg-white print:p-0"
     >
       <div
         id="printable-resume"
