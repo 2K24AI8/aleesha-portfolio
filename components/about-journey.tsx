@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowUpRight, Award, BookOpen, GraduationCap, Medal, School, ShieldCheck, Sparkles, Trophy } from 'lucide-react'
+import { Award, BookOpen, GraduationCap, Medal, School, ShieldCheck, Sparkles, Trophy } from 'lucide-react'
 import { Reveal, SectionHeading } from './reveal'
 
 const timeline = [
@@ -36,17 +36,10 @@ const timeline = [
   },
 ]
 
-const featuredPosts = [
-  { label: 'Featured Showcase I', href: 'https://lnkd.in' },
-  { label: 'Featured Showcase II', href: 'https://lnkd.in/p/dgmD4rRb' },
-  { label: 'Featured Showcase III', href: 'https://lnkd.in/p/dZxRqWFV' },
-]
-
 export function AboutJourney() {
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
       <div className="grid items-start gap-12 lg:grid-cols-[0.95fr_1.25fr]">
-        {/* Left Column: Personal Bio, Leadership & Sports */}
         <div className="flex flex-col gap-6">
           <SectionHeading
             eyebrow="About & Education"
@@ -58,7 +51,6 @@ export function AboutJourney() {
             description="I'm Aleesha Mughal — a third-year BS Artificial Intelligence student at the University of Sindh, Best Cadet Awardee, and alumna of Bakhtawar Cadet College for Girls (Grade A1 in both Matric & Intermediate). Today, I blend leadership, athletics, vibe coding, and graphic design to ship real LLM & NLP products."
           />
 
-          {/* Leadership, Best Cadet & Sports Card */}
           <Reveal delay={100}>
             <div className="glass glow-card relative overflow-hidden rounded-2xl p-6">
               <span
@@ -77,7 +69,9 @@ export function AboutJourney() {
 
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Honored with the <span className="font-semibold text-foreground">Best Cadet Award</span> at Bakhtawar
-                Cadet College for Girls alongside <span className="font-semibold text-foreground">multiple sports certificates</span> — reflecting teamwork, resilience, and leadership under pressure.
+                Cadet College for Girls alongside{' '}
+                <span className="font-semibold text-foreground">multiple sports certificates</span> — reflecting
+                teamwork, resilience, and leadership under pressure.
               </p>
 
               <div className="mt-4 flex flex-wrap gap-2 font-mono text-[11px]">
@@ -93,31 +87,8 @@ export function AboutJourney() {
               </div>
             </div>
           </Reveal>
-
-          {/* Featured LinkedIn Highlights Links */}
-          <Reveal delay={160}>
-            <div className="glass glow-card flex flex-col gap-3 rounded-2xl p-5">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-                Featured LinkedIn Highlights
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {featuredPosts.map((post) => (
-                  <a
-                    key={post.href}
-                    href={post.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-primary transition hover:-translate-y-0.5 hover:bg-primary/20"
-                  >
-                    {post.label} <ArrowUpRight className="size-3.5" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </Reveal>
         </div>
 
-        {/* Right Column: Vertical Academic Timeline */}
         <div className="relative pl-6 sm:pl-8">
           <div
             aria-hidden="true"
