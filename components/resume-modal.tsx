@@ -17,6 +17,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-md print:static print:bg-white print:p-0"
     >
       <div
+        id="printable-resume"
         onClick={(e) => e.stopPropagation()}
         className="relative my-8 w-full max-w-3xl overflow-hidden rounded-3xl border border-purple-200 bg-white text-slate-900 shadow-2xl print:my-0 print:max-w-none print:rounded-none print:border-none print:shadow-none"
       >
