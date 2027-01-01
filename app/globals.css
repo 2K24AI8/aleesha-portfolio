@@ -249,3 +249,26 @@ dialog::backdrop {
 .glow-card:hover {
   transform: translateY(-4px);
 }
+/* Dark Section Filter Bar Fix */
+#work [role="tablist"] {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  width: fit-content !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(192, 132, 252, 0.3) !important;
+  padding: 4px !important;
+  border-radius: 9999px !important;
+}
+
+#work [role="tab"] {
+  white-space: nowrap !important;
+  color: #e9d5ff !important;
+  font-size: 12px !important;
+  padding: 6px 14px !important;
+}
+
+#work [role="tab"][aria-selected="true"] {
+  background: linear-gradient(to right, #7c3aed, #db2777) !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+}
