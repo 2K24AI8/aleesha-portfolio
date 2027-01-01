@@ -74,6 +74,7 @@ export function Hero() {
   }
 
   const resetTilt = () => setTilt({ rx: 0, ry: 0 })
+
   return (
     <section id="top" className="relative overflow-hidden bg-[#0b0716] text-white">
       {/* Ambient Cosmic Glow & Subtle Grid */}
@@ -148,7 +149,7 @@ export function Hero() {
           </Reveal>
         </div>
 
-        {/* Right Column: Clean Luxury Portrait + Orbital Ring + PLAY INTRO */}
+        {/* Right Column: Clean Luxury Video + Orbital Ring + PLAY INTRO */}
         <Reveal delay={180} className="relative mx-auto flex w-full max-w-[350px] items-center justify-center py-4">
           {/* Outer Rotating Orbital Ring */}
           <div
@@ -160,17 +161,21 @@ export function Hero() {
             <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-purple-300 shadow-[0_0_12px_#d8b4fe]" />
           </div>
 
-          {/* Clean Borderless Portrait (No Grey Box) */}
+          {/* Clean Borderless Portrait Video */}
           <div
             onMouseMove={handleMouseMove}
             onMouseLeave={resetTilt}
             style={{ transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)` }}
-            className="relative z-10 w-full max-w-[300px] overflow-hidden rounded-[2rem] border border-purple-400/35 shadow-[0_25px_70px_-15px_rgba(168,85,247,0.55)] transition-transform duration-200 ease-out"
+            className="relative z-10 w-full max-w-[290px] overflow-hidden rounded-[2rem] border border-purple-400/35 bg-[#0b0716] shadow-[0_25px_70px_-15px_rgba(168,85,247,0.55)] transition-transform duration-200 ease-out"
           >
-            <img
-              src="/aleesha.png"
-              alt="Aleesha Mughal — theOrbitAI"
-              className="aspect-[4/4.5] w-full object-cover object-top"
+            <video
+              src="/aleesha-hero.mp4"
+              poster="/aleesha.png"
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="aspect-[9/14] w-full object-cover object-top"
             />
           </div>
 
