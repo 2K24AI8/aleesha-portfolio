@@ -1,3 +1,4 @@
+import { DimensionShowcase } from '@/components/dimension-showcase'
 import { OrbitShowcase } from '@/components/orbit-showcase'
 import { HonorsGallery } from './honors-gallery'
 import { AboutJourney } from '@/components/about-journey'
@@ -43,6 +44,7 @@ export default function Page() {
 
         <div className="bg-[#fbf8ff]">
           <Skills />
+          <DimensionShowcase />
         </div>
 
         <div className="border-t border-purple-200/70 bg-gradient-to-b from-[#f5f0ff]/70 to-[#fbf8ff]">
