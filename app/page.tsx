@@ -1,4 +1,4 @@
-import { HonorsGallery } from '@/components/honors-gallery'
+import { HonorsGallery } from './honors-gallery'
 import { AboutJourney } from '@/components/about-journey'
 import { AskAI } from '@/components/ask-ai'
 import { AuroraBackground } from '@/components/aurora-background'
