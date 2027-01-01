@@ -1,41 +1,81 @@
-const nav = [
-  { href: '#work', label: 'Work' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#ask', label: 'Ask AI' },
-  { href: '#certificates', label: 'Certificates' },
-  { href: '#contact', label: 'Contact' },
+'use client'
+
+import { useState } from 'react'
+import { Menu, Sparkles, X } from 'lucide-react'
+
+const navLinks = [
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Ask AI', href: '#ask' },
+  { label: 'Certificates', href: '#certificates' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export function SiteHeader() {
+  const [mobileOpen, setMobileOpen] = useState(false)
+
   return (
-    <header className="sticky top-0 z-40 px-4 pt-4">
-      <div className="glass mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full py-2 pr-2 pl-5">
-        <a href="#top" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
-          <span className="relative flex size-6 items-center justify-center rounded-full border border-primary/50" aria-hidden="true">
-            <span className="size-2 rounded-full bg-gradient-to-br from-cyan to-primary" />
+    <header className="sticky top-0 z-40 border-b border-purple-200/60 bg-background/80 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        {/* Brand Logo */}
+        <a href="#top" className="flex items-center gap-2 font-mono text-sm font-bold tracking-tight text-foreground">
+          <span className="flex size-7 items-center justify-center rounded-lg bg-gradient-to-tr from-primary to-cyan text-white shadow-xs">
+            <Sparkles className="size-3.5" />
           </span>
-          <span>
-            the<span className="text-gradient">Orbit</span>AI
-          </span>
+          <span>theOrbitAI</span>
         </a>
-        <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-1 text-sm text-muted-foreground">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="rounded-full px-3 py-1.5 transition-colors hover:bg-secondary hover:text-foreground">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+
+        {/* Desktop Nav */}
+        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+          {navLinks.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
-        <a
-          href="#contact"
-          className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
-        >
-          Hire me
-        </a>
+
+        {/* Right CTA + Mobile Menu Button */}
+        <div className="flex items-center gap-3">
+          <a
+            href="#contact"
+            className="rounded-full bg-gradient-to-r from-primary to-cyan px-4 py-2 text-xs font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5"
+          >
+            Hire me
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+            className="flex size-9 items-center justify-center rounded-xl border border-border bg-secondary/70 text-foreground md:hidden"
+          >
+            {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Dropdown Menu */}
+      {mobileOpen && (
+        <div className="border-t border-border bg-background/95 px-6 py-4 backdrop-blur-xl md:hidden">
+          <nav className="flex flex-col gap-3">
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3 py-2 text-sm font-medium text-foreground transition hover:bg-secondary"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      )}
     </header>
   )
 }
