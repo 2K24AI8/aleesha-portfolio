@@ -1,3 +1,4 @@
+import { HonorsGallery } from '@/components/honors-gallery'
 import { AboutJourney } from '@/components/about-journey'
 import { AskAI } from '@/components/ask-ai'
 import { AuroraBackground } from '@/components/aurora-background'
@@ -31,6 +32,7 @@ export default function Page() {
         {/* Cadet-to-AI About & Education Timeline */}
         <div className="bg-gradient-to-b from-[#fbf8ff] via-[#f5f0ff]/60 to-[#fbf8ff]">
           <AboutJourney />
+          <HonorsGallery />
         </div>
 
         <div className="bg-[#0e0a1a] text-white border-y border-purple-900/50 [&_article]:bg-[#18122b] [&_article]:border-purple-800/40 [&_article_h3]:text-white [&_article_p]:text-purple-200/80">
