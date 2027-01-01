@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import { projectFilters, projects, type Project } from '@/lib/data'
 import { Modal } from './modal'
 import { ProjectDemo } from './project-demos'
-import { FilterTabs, SectionHeading } from './reveal'
+import { SectionHeading } from './reveal'
 
 export function Projects() {
   const [filter, setFilter] = useState<(typeof projectFilters)[number]>('All')
@@ -19,7 +19,7 @@ export function Projects() {
 
   return (
     <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-      <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
           eyebrow="Featured projects"
           title={
@@ -29,7 +29,34 @@ export function Projects() {
           }
           description="Every project ships with an interactive in-browser demo. Click one to try it."
         />
-        <FilterTabs label="Filter projects" options={projectFilters} value={filter} onChange={setFilter} />
+
+        {/* Sleek Single-Line Dark Glass Filter Pills */}
+        <div
+          role="tablist"
+          aria-label="Filter projects"
+          className="flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-full border border-purple-400/25 bg-white/10 p-1.5 backdrop-blur-md"
+        >
+          {projectFilters.map((opt) => {
+            const selected = filter === opt
+            return (
+              <button
+                key={opt}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setFilter(opt)}
+                className={cn(
+                  'whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-200',
+                  selected
+                    ? 'bg-gradient-to-r from-violet-600 to-pink-600 text-white shadow-md'
+                    : 'text-purple-200 hover:bg-white/10 hover:text-white',
+                )}
+              >
+                {opt}
+              </button>
+            )
+          })}
+        </div>
       </div>
 
       <motion.ul layout className="mt-12 grid gap-4 md:grid-cols-2">
@@ -68,7 +95,7 @@ export function Projects() {
                       {project.tech.map((t) => (
                         <li
                           key={t}
-                          className="rounded-md border border-border bg-secondary/60 px-2.5 py-1 font-mono text-xs text-secondary-foreground"
+                          className="rounded-md border border-purple-400/20 bg-white/10 px-2.5 py-1 font-mono text-xs text-purple-200"
                         >
                           {t}
                         </li>
@@ -89,7 +116,7 @@ export function Projects() {
                         href={project.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-cyan hover:text-cyan"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/30 px-4 py-2 text-sm text-purple-100 transition-colors hover:border-pink-400 hover:text-white"
                       >
                         View Code on GitHub <ArrowUpRight className="size-4" aria-hidden="true" />
                       </a>
