@@ -447,6 +447,143 @@ function HangmanDemo() {
   )
 }
 
+const DIP_MODES = [
+  { id: 'canny', name: 'Canny Edges', paramLabel: 'Hysteresis Upper Threshold', min: 50, max: 250, defaultVal: 150 },
+  { id: 'clahe', name: 'LAB CLAHE', paramLabel: 'Clip Limit (×0.1)', min: 10, max: 60, defaultVal: 30 },
+  { id: 'otsu', name: 'Otsu Binary', paramLabel: 'Gaussian Pre-Blur Kernel', min: 1, max: 15, defaultVal: 5 },
+  { id: 'orb', name: 'ORB Keypoints', paramLabel: 'Max Features (nfeatures)', min: 50, max: 500, defaultVal: 250 },
+] as const
+
+export function SpectraDemo() {
+  const [modeIdx, setModeIdx] = useState(0)
+  const [paramVal, setParamVal] = useState<number>(DIP_MODES[0].defaultVal)
+
+  const mode = DIP_MODES[modeIdx]
+
+  const switchMode = (idx: number) => {
+    setModeIdx(idx)
+    setParamVal(DIP_MODES[idx].defaultVal)
+  }
+
+  const generatedCode = useMemo(() => {
+    if (mode.id === 'canny')
+      return `edges = cv2.Canny(gray, ${Math.round(paramVal * 0.45)}, ${paramVal})`
+    if (mode.id === 'clahe')
+      return `clahe = cv2.createCLAHE(clipLimit=${(paramVal / 10).toFixed(1)}, tileGridSize=(8,8))`
+    if (mode.id === 'otsu') {
+      const k = paramVal % 2 === 0 ? paramVal + 1 : paramVal
+      return `blur = cv2.GaussianBlur(gray, (${k},${k}), 0)\n_, mask = cv2.threshold(blur, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)`
+    }
+    return `orb = cv2.ORB_create(nfeatures=${paramVal})\nkp, des = orb.detectAndCompute(gray, None)`
+  }, [mode.id, paramVal])
+
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="rounded-lg border border-border bg-background px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+        Interactive browser preview — live Digital Image Processing &amp; OpenCV code workbench.
+      </p>
+
+      {/* Filter Mode Pills */}
+      <div className="flex flex-wrap gap-2">
+        {DIP_MODES.map((m, idx) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => switchMode(idx)}
+            className={cn(
+              pill,
+              modeIdx === idx && 'border-primary bg-primary text-primary-foreground hover:text-primary-foreground',
+            )}
+          >
+            {m.name}
+          </button>
+        ))}
+      </div>
+
+      {/* Interactive Split Preview Frame */}
+      <div className="relative grid h-48 grid-cols-2 overflow-hidden rounded-xl border border-border bg-[#080512] font-mono text-xs text-white">
+        {/* Left: Raw Input */}
+        <div className="relative flex flex-col justify-between border-r border-purple-400/30 bg-[radial-gradient(circle_at_35%_45%,rgba(168,85,247,0.35),rgba(56,189,248,0.18)_55%,#080512)] p-3">
+          <span className="w-fit rounded bg-black/60 px-2 py-0.5 text-[10px] text-purple-200">RAW INPUT (RGB)</span>
+          <div className="mx-auto size-20 rounded-full border-2 border-purple-300/60 bg-gradient-to-tr from-violet-500/40 to-pink-400/40 shadow-inner" />
+          <span className="text-[10px] text-purple-300/70">640×480 · 8-bit</span>
+        </div>
+
+        {/* Right: Processed Output */}
+        <div
+          className={cn(
+            'relative flex flex-col justify-between p-3 transition-all duration-300',
+            mode.id === 'canny' && 'bg-[#050508]',
+            mode.id === 'clahe' && 'bg-[radial-gradient(circle_at_60%_45%,rgba(236,72,153,0.55),rgba(56,189,248,0.4)_55%,#090514)]',
+            mode.id === 'otsu' && 'bg-zinc-950',
+            mode.id === 'orb' && 'bg-[#0a0718]',
+          )}
+        >
+          <span className="ml-auto w-fit rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] text-emerald-300">
+            {mode.name.toUpperCase()}
+          </span>
+
+          {/* Visual Filter Simulation */}
+          {mode.id === 'canny' && (
+            <div
+              style={{ opacity: Math.max(0.3, 1 - paramVal / 320) }}
+              className="mx-auto size-20 rounded-full border-2 border-dashed border-cyan-300 shadow-[0_0_15px_#22d3ee]"
+            />
+          )}
+          {mode.id === 'clahe' && (
+            <div
+              style={{ transform: `scale(${0.85 + paramVal / 180})` }}
+              className="mx-auto size-20 rounded-full border-2 border-pink-300 bg-gradient-to-tr from-pink-500/60 to-cyan-300/60 shadow-[0_0_25px_#f472b6]"
+            />
+          )}
+          {mode.id === 'otsu' && (
+            <div className="mx-auto size-20 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.6)]" />
+          )}
+          {mode.id === 'orb' && (
+            <div className="relative mx-auto size-20 rounded-full border border-purple-400/50">
+              <span className="absolute top-1 left-4 size-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+              <span className="absolute top-6 right-2 size-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+              <span className="absolute bottom-3 left-2 size-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+              <span className="absolute right-5 bottom-2 size-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+              <span className="absolute top-9 left-9 size-2 rounded-full bg-pink-400 shadow-[0_0_8px_#f472b6]" />
+            </div>
+          )}
+
+          <span className="text-right text-[10px] text-emerald-300/80">
+            {mode.id === 'orb' ? `${paramVal} keypoints` : 'Latency: 4.2ms'}
+          </span>
+        </div>
+      </div>
+
+      {/* Hyperparameter Slider */}
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <label htmlFor="dip-param">{mode.paramLabel}</label>
+          <span className="font-mono text-primary">{paramVal}</span>
+        </div>
+        <input
+          id="dip-param"
+          type="range"
+          min={mode.min}
+          max={mode.max}
+          step={1}
+          value={paramVal}
+          onChange={(e) => setParamVal(parseInt(e.target.value, 10))}
+          className="accent-primary"
+        />
+      </div>
+
+      {/* Live Generated Python / OpenCV Code */}
+      <div className="rounded-xl border border-border bg-background p-3">
+        <p className="mb-1.5 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+          Live OpenCV Python Snippet
+        </p>
+        <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-primary">{generatedCode}</pre>
+      </div>
+    </div>
+  )
+}
+
 export function ProjectDemo({ kind }: { kind: DemoKind }) {
   return (
     <div className="flex flex-col gap-5">
