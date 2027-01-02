@@ -49,6 +49,16 @@ export const projects: Project[] = [
   },
   {
     id: 'career',
+    title: 'Real-Time Traffic Density AI',
+    summary:
+      'YOLOv8 & OpenCV computer vision system for multi-lane vehicle detection, custom ROI line-crossing counting, congestion classification, and live Streamlit analytics.',
+    tech: ['Python', 'YOLOv8', 'OpenCV', 'Streamlit', 'NumPy'],
+    categories: ['Machine Learning'],
+    label: 'Computer Vision · YOLOv8',
+    github: 'https://github.com',
+  },
+  {
+    id: 'career',
     title: 'AI Career Predictor',
     summary:
       'Semantic career recommendation engine analyzing skills, interests, and education using FastAPI & Sentence Transformers to show match %, missing skills, and salary insights.',
@@ -220,6 +230,8 @@ export function answerQuestion(input: string): string {
     return 'Yes — Aleesha is open to remote jobs, AI/ML internships, research collaborations, and freelance projects (LLM apps, NLP tooling, RAG systems, and graphic/UI design). The fastest way to reach her is LinkedIn or the "Send a Message" button in the Contact section.'
   if (/skill|stack|tech|tools|cert|course|credential/.test(q))
     return 'Top skills: Python, PyTorch, TensorFlow/Keras, Scikit-Learn, Hugging Face Transformers, LangChain, RAG with FAISS & Pinecone, Gemini & OpenAI APIs, FastAPI, Streamlit, Next.js, and Docker. Top certifications (27 verified): Google Prompting Essentials Specialization, Machine Learning with Python (IBM), Deep Learning & Neural Networks with Keras (IBM), Generative AI (IBM), AI For Everyone (DeepLearning.AI), Foundations of Data Science (Google), and Digital Transformation (Univ. of Virginia & BCG).'
+  if (/traffic|density|yolo|vehicle|vision|opencv/.test(q))
+    return 'Real-Time Traffic Density AI is a Computer Vision system built with YOLOv8, OpenCV, and Streamlit for real-time vehicle detection, ROI line-crossing counting, and congestion analytics. Source: github.com'
   if (/career|predict/.test(q))
     return 'AI Career Predictor is a semantic recommendation engine (FastAPI + Sentence Transformers) that compares your skills, interests, and education to career profiles — returning match %, missing skills, and salary insights.'
   if (/library|cef/.test(q))
