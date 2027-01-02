@@ -6,7 +6,7 @@ import { ArrowUpRight, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { projectFilters, projects, type Project, type ProjectCategory } from '@/lib/data'
 import { Modal } from './modal'
-import { ProjectDemo } from './project-demos'
+import { ProjectDemo, SpectraDemo } from './project-demos'
 import { SectionHeading } from './reveal'
 
 type DisplayProject = Project & {
@@ -109,7 +109,8 @@ export function Projects() {
               label: `${repo.language || 'AI'} · GitHub Live`,
               github: repo.html_url,
               liveUrl: repo.homepage && repo.homepage.trim() !== '' ? repo.homepage : undefined,
-              hasInteractiveDemo: false,
+              hasInteractiveDemo: /spectra|dip-vision/i.test(repo.name),
+
             }
           })
 
@@ -265,9 +266,14 @@ export function Projects() {
         </AnimatePresence>
       </motion.ul>
 
-      <Modal open={active !== null} onClose={() => setActive(null)} title={active?.title ?? ''} eyebrow="Live demo">
-        {active && <ProjectDemo key={active.key} kind={active.id} />}
-      </Modal>
+         <Modal open={active !== null} onClose={() => setActive(null)} title={active?.title ?? ''} eyebrow="Live demo">
+     {active &&
+       (/spectra|dip-vision/i.test(active.title) ? (
+         <SpectraDemo key={active.key} />
+       ) : (
+         <ProjectDemo key={active.key} kind={active.id} />
+       ))}
+   </Modal>
     </section>
   )
 }
