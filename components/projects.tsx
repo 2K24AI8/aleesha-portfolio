@@ -27,7 +27,7 @@ type GitHubRepo = {
   archived: boolean
 }
 
-const IGNORED_REPOS = new Set(['2k24ai8', 'theorbitai', 'aleesha-portfolio'])
+const IGNORED_REPOS = new Set(['2k24ai8', 'theorbitai', 'aleesha-portfolio', 'traffic-density-ai'])
 
 function inferCategories(repo: GitHubRepo): ProjectCategory[] {
   const text = `${repo.name} ${repo.description ?? ''} ${(repo.topics ?? []).join(' ')}`.toLowerCase()
