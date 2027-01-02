@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { AlertTriangle, BookOpen, CheckCircle2, RotateCcw, Search } from 'lucide-react'
+import { Activity, AlertTriangle, BookOpen, Car, CheckCircle2, RotateCcw, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { DemoKind } from '@/lib/data'
 
@@ -23,7 +23,7 @@ const RISK_RULES = [
 
 function ContractDemo() {
   const [text, setText] = useState(SAMPLE_CLAUSE)
-  const [result, setResult] = useState<typeof RISK_RULES[number][] | null>(null)
+  const [result, setResult] = useState<(typeof RISK_RULES)[number][] | null>(null)
 
   const score = result
     ? Math.min(100, result.reduce((sum, r) => sum + (r.level === 'High' ? 35 : r.level === 'Medium' ? 20 : 10), 0))
@@ -76,6 +76,163 @@ function ContractDemo() {
           )}
         </div>
       )}
+    </div>
+  )
+}
+
+const TRAFFIC_SCENES = [
+  {
+    id: 'rush',
+    name: 'Peak Rush Hour',
+    fps: 34,
+    detections: [
+      { label: 'Car', conf: 0.94, top: '24%', left: '14%', w: '24%', h: '26%' },
+      { label: 'Truck', conf: 0.89, top: '20%', left: '54%', w: '28%', h: '32%' },
+      { label: 'Bike', conf: 0.82, top: '58%', left: '34%', w: '14%', h: '22%' },
+      { label: 'Car', conf: 0.76, top: '56%', left: '62%', w: '22%', h: '25%' },
+      { label: 'Car', conf: 0.64, top: '34%', left: '40%', w: '15%', h: '18%' },
+      { label: 'Bike', conf: 0.51, top: '64%', left: '16%', w: '12%', h: '19%' },
+      { label: 'Car', conf: 0.42, top: '18%', left: '38%', w: '13%', h: '15%' },
+    ],
+  },
+  {
+    id: 'highway',
+    name: 'Highway Flow',
+    fps: 41,
+    detections: [
+      { label: 'Car', conf: 0.92, top: '28%', left: '22%', w: '22%', h: '24%' },
+      { label: 'Truck', conf: 0.87, top: '22%', left: '58%', w: '26%', h: '30%' },
+      { label: 'Car', conf: 0.68, top: '55%', left: '44%', w: '20%', h: '22%' },
+      { label: 'Bike', conf: 0.46, top: '60%', left: '20%', w: '12%', h: '18%' },
+    ],
+  },
+  {
+    id: 'night',
+    name: 'Low-Traffic Lane',
+    fps: 45,
+    detections: [
+      { label: 'Car', conf: 0.91, top: '34%', left: '36%', w: '24%', h: '26%' },
+      { label: 'Bike', conf: 0.58, top: '58%', left: '58%', w: '13%', h: '20%' },
+    ],
+  },
+] as const
+
+function TrafficDemo() {
+  const [sceneIdx, setSceneIdx] = useState(0)
+  const [confThreshold, setConfThreshold] = useState(0.4)
+
+  const scene = TRAFFIC_SCENES[sceneIdx]
+  const active = useMemo(
+    () => scene.detections.filter((d) => d.conf >= confThreshold),
+    [scene, confThreshold],
+  )
+
+  const counts = useMemo(
+    () => ({
+      cars: active.filter((d) => d.label === 'Car').length,
+      trucks: active.filter((d) => d.label === 'Truck').length,
+      bikes: active.filter((d) => d.label === 'Bike').length,
+    }),
+    [active],
+  )
+
+  const density =
+    active.length >= 5 ? 'HIGH / CONGESTED' : active.length >= 3 ? 'MODERATE' : 'LOW / CLEAR'
+
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Scene Selector */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2">
+          {TRAFFIC_SCENES.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => setSceneIdx(idx)}
+              className={cn(
+                pill,
+                sceneIdx === idx && 'border-primary bg-primary text-primary-foreground hover:text-primary-foreground',
+              )}
+            >
+              {s.name}
+            </button>
+          ))}
+        </div>
+        <span className="font-mono text-xs text-muted-foreground">YOLOv8n · {scene.fps} FPS</span>
+      </div>
+
+      {/* Simulated YOLOv8 Detection Frame + ROI Line */}
+      <div className="relative h-56 w-full overflow-hidden rounded-xl border border-border bg-[#0b0716] p-3 text-white">
+        {/* Perspective Road Lanes */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-25"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(168,85,247,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(168,85,247,0.2) 1px, transparent 1px)',
+            backgroundSize: '40px 40px',
+          }}
+        />
+
+        {/* ROI Counting Line */}
+        <div className="pointer-events-none absolute inset-x-4 top-1/2 flex -translate-y-1/2 items-center justify-between border-t-2 border-dashed border-pink-400/80 pt-1">
+          <span className="font-mono text-[10px] tracking-wider text-pink-300 uppercase">ROI Counting Line</span>
+          <span className="font-mono text-[10px] text-purple-200">conf ≥ {confThreshold.toFixed(2)}</span>
+        </div>
+
+        {/* Bounding Boxes */}
+        {active.map((box, i) => (
+          <div
+            key={`${scene.id}-${i}`}
+            style={{ top: box.top, left: box.left, width: box.w, height: box.h }}
+            className="absolute rounded border-2 border-emerald-400 bg-emerald-400/10 transition-all duration-300"
+          >
+            <span className="absolute -top-4 left-0 whitespace-nowrap rounded bg-emerald-400 px-1 py-0.2 font-mono text-[9px] font-bold text-black">
+              {box.label} {box.conf.toFixed(2)}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Confidence Threshold Slider */}
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <label htmlFor="yolo-conf">YOLOv8 Confidence Threshold</label>
+          <span className="font-mono text-primary">{confThreshold.toFixed(2)}</span>
+        </div>
+        <input
+          id="yolo-conf"
+          type="range"
+          min={0.25}
+          max={0.85}
+          step={0.05}
+          value={confThreshold}
+          onChange={(e) => setConfThreshold(parseFloat(e.target.value))}
+          className="accent-primary"
+        />
+      </div>
+
+      {/* Live Telemetry Metrics */}
+      <div className="grid grid-cols-2 gap-3 rounded-xl border border-border bg-background p-4 sm:grid-cols-4" aria-live="polite">
+        <div className="flex flex-col">
+          <span className="text-[11px] text-muted-foreground">Total Vehicles</span>
+          <span className="mt-0.5 flex items-center gap-1.5 font-mono text-xl font-semibold text-primary">
+            <Car className="size-4" aria-hidden="true" /> {active.length}
+          </span>
+        </div>
+        <div className="flex flex-col">
+          <span className="text-[11px] text-muted-foreground">Breakdown</span>
+          <span className="mt-1 font-mono text-xs">
+            {counts.cars}C · {counts.bikes}B · {counts.trucks}T
+          </span>
+        </div>
+        <div className="col-span-2 flex flex-col sm:items-end">
+          <span className="text-[11px] text-muted-foreground">Traffic Density Status</span>
+          <span className="mt-0.5 flex items-center gap-1.5 font-mono text-sm font-semibold text-primary">
+            <Activity className="size-4" aria-hidden="true" /> {density}
+          </span>
+        </div>
+      </div>
     </div>
   )
 }
@@ -297,6 +454,7 @@ export function ProjectDemo({ kind }: { kind: DemoKind }) {
         Interactive browser preview — a lightweight simulation of the original Python project.
       </p>
       {kind === 'contract' && <ContractDemo />}
+      {kind === 'traffic' && <TrafficDemo />}
       {kind === 'career' && <CareerDemo />}
       {kind === 'library' && <LibraryDemo />}
       {kind === 'hangman' && <HangmanDemo />}
