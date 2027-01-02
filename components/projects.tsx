@@ -27,14 +27,13 @@ type GitHubRepo = {
   archived: boolean
 }
 
-// Repos jinhein projects grid mein show nahi karna (profile repo aur khud portfolio repo)
 const IGNORED_REPOS = new Set(['2k24ai8', 'theorbitai', 'aleesha-portfolio'])
 
 function inferCategories(repo: GitHubRepo): ProjectCategory[] {
   const text = `${repo.name} ${repo.description ?? ''} ${(repo.topics ?? []).join(' ')}`.toLowerCase()
   const cats = new Set<ProjectCategory>()
 
-  if (/vision|yolo|opencv|image|video|camera|detect|traffic/.test(text)) {
+  if (/vision|yolo|opencv|image|video|camera|detect|traffic|spectra|dip/.test(text)) {
     cats.add('Computer Vision' as ProjectCategory)
   }
   if (/nlp|llm|rag|gpt|gemini|bert|transformer|text|chatbot|langchain|contract/.test(text)) {
@@ -59,6 +58,7 @@ function formatRepoTitle(name: string): string {
     .replace(/\bNlp\b/g, 'NLP')
     .replace(/\bLlm\b/g, 'LLM')
     .replace(/\bRag\b/g, 'RAG')
+    .replace(/\bDip\b/g, 'DIP')
     .replace(/\bYolo(v\d+)?\b/gi, (m) => m.toUpperCase())
 }
 
@@ -78,7 +78,6 @@ export function Projects() {
         if (!res.ok) return
         const data: GitHubRepo[] = await res.json()
 
-        // Purane manual projects ke GitHub URLs collect karein taake duplicate na banein
         const existingUrls = new Set(
           projects
             .map((p) => p.github?.toLowerCase().replace(/\/+$/, ''))
@@ -116,7 +115,7 @@ export function Projects() {
           setSyncedRepos(autoProjects)
         }
       } catch {
-        // Fallback: agar GitHub API slow ho toh sirf static projects safe dikhte rahenge
+        // Fallback: static projects remain visible
       }
     }
 
@@ -152,7 +151,6 @@ export function Projects() {
           description="Every project ships with an interactive in-browser demo or live GitHub repository."
         />
 
-        {/* Sleek Single-Line Dark Glass Filter Pills */}
         <div
           role="tablist"
           aria-label="Filter projects"
