@@ -24,7 +24,7 @@ export const stats = [
 ]
 
 export type ProjectCategory = 'LLM & NLP' | 'Machine Learning' | 'Python Apps'
-export type DemoKind = 'contract' | 'career' | 'library' | 'hangman'
+export type DemoKind = 'contract' | 'traffic' | 'career' | 'library' | 'hangman'
 
 export type Project = {
   id: DemoKind
@@ -48,7 +48,7 @@ export const projects: Project[] = [
     github: 'https://github.com/2K24AI8/ai-contract-risk-analyzer',
   },
   {
-    id: 'career',
+    id: 'traffic',
     title: 'Real-Time Traffic Density AI',
     summary:
       'YOLOv8 & OpenCV computer vision system for multi-lane vehicle detection, custom ROI line-crossing counting, congestion classification, and live Streamlit analytics.',
