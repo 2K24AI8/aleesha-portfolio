@@ -23,7 +23,7 @@ export const stats = [
   },
 ]
 
-export type ProjectCategory = 'LLM & NLP' | 'Machine Learning' | 'Python Apps'
+export type ProjectCategory = 'LLM & NLP' | 'Computer Vision' | 'Machine Learning' | 'Python Apps'
 export type DemoKind = 'contract' | 'traffic' | 'career' | 'library' | 'hangman'
 
 export type Project = {
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     summary:
       'YOLOv8 & OpenCV computer vision system for multi-lane vehicle detection, custom ROI line-crossing counting, congestion classification, and live Streamlit analytics.',
     tech: ['Python', 'YOLOv8', 'OpenCV', 'Streamlit', 'NumPy'],
-    categories: ['Machine Learning'],
+    categories: ['Computer Vision', 'Machine Learning'],
     label: 'Computer Vision · YOLOv8',
     github: 'https://github.com',
   },
@@ -85,7 +85,7 @@ export const projects: Project[] = [
   },
 ]
 
-export const projectFilters = ['All', 'LLM & NLP', 'Machine Learning', 'Python Apps'] as const
+export const projectFilters = ['All', 'LLM & NLP', 'Computer Vision', 'Machine Learning', 'Python Apps'] as const
 
 export type CertCategory = 'AI & ML' | 'Prompting' | 'Cyber & IT' | 'Research & Product'
 
