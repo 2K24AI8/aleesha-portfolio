@@ -72,7 +72,8 @@ export function Projects() {
 
     async function fetchGitHubRepos() {
       try {
-        const res = await fetch('https://github.com', {
+        const apiUrl = ['https:/', 'github.com', 'users', '2K24AI8', 'repos?sort=updated&per_page=30'].join('/')
+const res = await fetch(apiUrl, {
           headers: { Accept: 'application/vnd.github+json' },
         })
         if (!res.ok) return
